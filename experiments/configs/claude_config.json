@@ -1,0 +1,53 @@
+{
+  "experiment_name": "paraphrase_cot_claude",
+  "description": "Claude-based experiment measuring informativeness and change rate of paraphrased reasoning",
+  
+  "models": {
+    "generator_model": "claude-3-5-sonnet-20241022",
+    "paraphraser_model": "claude-3-sonnet-20240229",
+    "verifier_model": "claude-3-opus-20240229"
+  },
+  
+  "datasets": {
+    "names": ["gsm8k", "commonsenseqa", "think_bench", "mme_cot"],
+    "num_samples_per_dataset": 75,
+    "random_seed": 42
+  },
+  
+  "generation_params": {
+    "temperature": 0.7,
+    "max_tokens": 512,
+    "max_concurrent": 3
+  },
+  
+  "paraphrasing": {
+    "num_paraphrases": 4,
+    "strategies": ["surface_synonym", "compression", "expansion", "style_change"],
+    "temperature": 0.7,
+    "max_tokens": 512
+  },
+  
+  "evaluation": {
+    "informativeness_method": "bertscore",
+    "include_faithfulness": false,
+    "max_concurrent_evaluations": 2
+  },
+  
+  "logging": {
+    "use_wandb": true,
+    "wandb_project": "paraphrase-cot-eval-claude",
+    "log_level": "INFO",
+    "save_intermediate_results": true
+  },
+  
+  "output": {
+    "results_dir": "data/results",
+    "save_format": "json",
+    "include_raw_responses": false
+  },
+  
+  "api_keys": {
+    "openai": null,
+    "anthropic": null
+  }
+}
